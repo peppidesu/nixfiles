@@ -25,7 +25,6 @@
       "cargo-tom"
       "bicep"
       "tera"
-      "chrome-devtools-mcp"
       "haskell"
     ];
     userSettings = {

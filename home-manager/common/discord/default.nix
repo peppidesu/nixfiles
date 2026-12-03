@@ -3,9 +3,14 @@
 
   programs.nixcord = {
     enable = true;
-    # Choose your Discord mod client (enable at most one of these two)
+
     discord.enable = false;
     vesktop.enable = true;
+    vesktop.settings = {
+      hardwareAcceleration = true;
+      hardwareVideoAcceleration = true;   # the "Video Hardware Acceleration" toggle
+      hardwareVideoEncoding = true;       # newer; also gates encoder features
+    };
 
     quickCss = builtins.readFile ./theme.css;
     config = {
@@ -26,18 +31,18 @@
       };
     };
   };
-  xdg.desktopEntries.discord-minimized = {
-    name = "Vesktop minimized";
-    exec = "${config.programs.nixcord.vesktop.package}/bin/vesktop --start-minimized";
-    icon = "vesktop";
-    terminal = false;
-    type = "Application";
-    settings = {
-      Hidden = "true";
-    };
-  };
-
-  xdg.autostart.entries = [
-    "${config.xdg.dataHome}/applications/discord-minimized.desktop"
-  ];
+#   xdg.desktopEntries.discord-minimized = {
+#     name = "Vesktop minimized";
+#     exec = "${config.programs.nixcord.vesktop.package}/bin/vesktop --start-minimized";
+#     icon = "vesktop";
+#     terminal = false;
+#     type = "Application";
+#     settings = {
+#       Hidden = "true";
+#     };
+#   };
+#
+#   xdg.autostart.entries = [
+#     "${config.xdg.dataHome}/applications/discord-minimized.desktop"
+#   ];
 }

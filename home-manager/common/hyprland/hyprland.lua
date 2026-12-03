@@ -334,6 +334,7 @@ hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("command-palette"))
 
 -- Widgets
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprctl eval '_G.forceOpaque(true)'; hyprpicker -nra; hyprctl eval '_G.forceOpaque(false)'"))

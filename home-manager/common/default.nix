@@ -14,13 +14,13 @@
     ./hyprland
     ./hyprpaper
     ./darkman
-    ./anyrun
     ./dunst
     ./kitty
     ./waybar
     ./zed
     ./chromium
     ./nwg-drawer
+    ./command-palette
     ./bluetooth-manager-sidebar
     ./gtklock
     # ./common/swaync

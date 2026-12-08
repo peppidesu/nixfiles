@@ -6,20 +6,20 @@
 }:
 let
   lightTheme = {
-    gtk.name = "Everforest-Red-Light-Compact";
+    gtk.name = "Everforest-Green-Light-Compact";
     gtk.package = pkgs.everforest-gtk-theme.override {
-      themes = [ "red" ];
+      themes = [ "green" ];
       size = "compact";
     };
 
     icon.name = "Papirus-Light";
     icon.package = pkgs.papirus-icon-theme.override {
-      color = "red";
+      color = "green";
     };
   };
 
   darkTheme = {
-    gtk.name = "Everforest-Red-Dark-Compact";
+    gtk.name = "Everforest-Green-Dark-Compact";
     gtk.package = lightTheme.gtk.package;
 
     icon.name = "Papirus-Dark";

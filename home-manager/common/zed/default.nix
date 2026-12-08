@@ -68,7 +68,6 @@
         dock = "left";
       };
       agent = {
-        sidebar_side = "right";
         dock = "right";
       };
 
@@ -106,8 +105,6 @@
         CSharp = {
           hard_tabs = false;
           tab_size = 4;
-          langauge_servers = [ "roslyn" ];
-
           ensure_final_newline_on_save = false;
         };
         JavaScript = {

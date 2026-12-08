@@ -24,7 +24,7 @@
       }
       #category-button.selected {
         background-color: #493b40;
-        color: #e67e80;
+        color: #8da101;
       }
       button {
         border-radius: 5px;

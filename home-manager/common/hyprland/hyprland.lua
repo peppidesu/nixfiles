@@ -63,21 +63,26 @@ hl.config({
 	decoration = {
 		rounding = 5,
 		dim_special = 0.3,
-		active_opacity = 0.75,
-		inactive_opacity = 0.6,
+		active_opacity = 0.6,
+		inactive_opacity = 0.52,
 
 		blur = {
 			enabled = true,
-			size = 10,
-			passes = 3,
+			size = 25,
+			passes = 4,
 			noise = 0,
 			xray = false,
 			special = false,
 			brightness = 1.00,
 			contrast = 0.8,
 			vibrancy = 0.1,
-			popups = true,
+			popups = false,
 			ignore_opacity = true,
+			variant = "haze",
+			haze = {
+			    intensity = 0.6,
+			    iridescence = 0.7,
+			}
 		},
 
 		shadow = {

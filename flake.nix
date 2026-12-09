@@ -62,6 +62,15 @@
       url = "github:Infinidoge/nix-minecraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    flowerpot = {
+      url = "github:peppidesu/flowerpot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Pinned only for gtk4 4.22.x: GTK 4.24 registers ext-background-effect-v1
+    # without a blur region, which disables Hyprland blur for GTK4 windows.
+    nixpkgs-gtk422.url = "github:nixos/nixpkgs/b1b875982b17dabde9b4a37f3e229e74913e6db3";
   };
 
   outputs =

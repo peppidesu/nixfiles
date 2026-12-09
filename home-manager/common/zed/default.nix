@@ -86,7 +86,7 @@
       };
       ui_font_size = 16.0;
       buffer_font_size = 16.0;
-      ui_font_family = "Maple Mono NF CN";
+      ui_font_family = "Libron";
       buffer_font_family = "Maple Mono NF CN";
       terminal.font_family = "Maple Mono NF CN";
 

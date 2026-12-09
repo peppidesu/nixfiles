@@ -9,6 +9,7 @@ hl.monitor({
     position             = "0x0",
     scale                = 1.33,
     vrr                  = true,
+    bitdepth             = 10,
 
 })
 hl.monitor({

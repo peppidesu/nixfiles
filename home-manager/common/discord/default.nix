@@ -10,6 +10,30 @@
       hardwareAcceleration = true;
       hardwareVideoAcceleration = true;   # the "Video Hardware Acceleration" toggle
       hardwareVideoEncoding = true;       # newer; also gates encoder features
+
+      discordBranch = "stable";
+      nativeTitleBar = false;
+      staticTitle = false;
+      enableMenu = false;
+      enableShadow = true;
+      enableRoundedCorners = true;
+      enableSplashScreen = true;
+      splashTheming = true;
+      splashPixelated = false;
+      splashColor = "rgb(211, 198, 170)";
+      splashBackground = "rgb(39, 46, 51)";
+      tray = true;
+      minimizeToTray = true;
+      clickTrayToShowHide = false;
+      disableMinSize = false;
+      disableSmoothScroll = false;
+      enableTaskbarFlashing = false;
+      arRPC = true;
+      openLinksWithElectron = false;
+      autoStartMinimized = false;
+      webRTCIPHandlingPolicy = "default_public_and_private_interfaces";
+      appBadge = true;
+      transparencyOption = "none";
     };
 
     quickCss = builtins.readFile ./theme.css;

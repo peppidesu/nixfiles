@@ -19,7 +19,7 @@ moduleArgs@{
     # Or modules from other flakes (such as nixos-hardware):
     inputs.agenix.nixosModules.default
     inputs.vpn-confinement.nixosModules.default
-    inputs.flurry.nixosModules.default
+    inputs.flurry.nixosModules.default 
 
     ./hardening.nix
 
@@ -33,6 +33,7 @@ moduleArgs@{
     ./hardware-configuration.nix
     ./factorio.nix
     ./flurry.nix
+    ./flowerpot.nix
     ../../common/profiles.nix
   ];
   home-manager.users."peppidesu" = ../../home-manager/peppidesu.nix;

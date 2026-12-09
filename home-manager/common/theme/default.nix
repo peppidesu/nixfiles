@@ -39,8 +39,8 @@ in
 
   gtk.enable = true;
   gtk.font = {
-    name = "Source Serif 4";
-    package = pkgs.source-serif;
+    name = "Libron";
+    package = pkgs.libron;
   };
   gtk.cursorTheme = {
     name = "Bibata-Modern-Classic";

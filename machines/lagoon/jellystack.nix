@@ -186,6 +186,15 @@ in
       ];
       users.users.sonarr.extraGroups = [ "silo" ];
       users.users.radarr.extraGroups = [ "silo" ];
+
+      # sonarr/radarr hardlink imports, so library files keep qbittorrent's
+      # owner/group and the arrs can't chgrp them (they don't own the inode).
+      # Make qbittorrent create everything as group silo in the first place,
+      # and use a group-writable umask so all three can manage each other's files.
+      services.qbittorrent.group = "silo";
+      systemd.services.qbittorrent.serviceConfig.UMask = lib.mkForce "0002";
+      systemd.services.sonarr.serviceConfig.UMask = lib.mkForce "0002";
+      systemd.services.radarr.serviceConfig.UMask = lib.mkForce "0002";
       users.users.prowlarr = {
         group = "prowlarr";
         isSystemUser = true;

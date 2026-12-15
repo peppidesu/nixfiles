@@ -44,7 +44,7 @@ hl.config({
 		border_size = 1,
 		["col.active_border"] = "rgb(e57e80)",
 		["col.inactive_border"] = "rgb(829181)",
-		layout = "scrolling",
+		layout = "dwindle",
 		allow_tearing = true,
 
 		snap = {
@@ -63,13 +63,15 @@ hl.config({
 	decoration = {
 		rounding = 5,
 		dim_special = 0.3,
-		active_opacity = 0.6,
-		inactive_opacity = 0.52,
+		dim_inactive = true,
+		dim_strength = 0.1,
+		active_opacity = 1,
+		inactive_opacity = 1,
 
 		blur = {
 			enabled = true,
-			size = 25,
-			passes = 4,
+			size = 10,
+			passes = 3,
 			noise = 0,
 			xray = false,
 			special = false,
@@ -251,12 +253,6 @@ hl.window_rule({
 	border_color = "rgb(7fbbb3)",
 })
 
--- Kitty opacity -------------------------------------------------------------
-hl.window_rule({
-	name = "kitty",
-	match = { class = "^(kitty)$" },
-	opacity = "0.9 0.8",
-})
 
 -- Browser popup -------------------------------------------------------------
 hl.window_rule({
@@ -383,10 +379,10 @@ hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.workspace.move({ monitor = "left" 
 hl.bind(mainMod .. " + SHIFT + period", hl.dsp.workspace.move({ monitor = "right" }))
 
 -- Workspace scrolling
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "m+1" }))
-hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({ workspace = "m-1" }))
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "r+1" }))
+hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({ workspace = "r-1" }))
 
 -- Mouse binds ------------------------------------------------------------------
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

@@ -121,6 +121,11 @@ in
             GlobalMaxRatio = 2;
             GlobalMaxInactiveSeedingMinutes = 10080;
             ShareLimitAction = "Stop";
+            MaxUploads = 50;
+            MaxUploadsPerTorrent = 20;
+            MaxActiveUploads = 10;
+            MaxActiveDownloads = 10;
+            MaxActiveTorrents = 15;
           };
         };
         Application = {

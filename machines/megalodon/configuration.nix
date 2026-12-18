@@ -221,6 +221,8 @@ moduleArgs@{
     };
   };
 
+  programs.droidcam.enable = true;
+
   hardware.opentabletdriver.enable = true;
   hardware.opentabletdriver.daemon.enable = true;
 

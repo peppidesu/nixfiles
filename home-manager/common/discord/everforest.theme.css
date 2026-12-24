@@ -1,0 +1,43 @@
+/* Native Phoenix port of theme.css (Everforest). Phoenix has no DOM, so the
+   old class-based rules are gone; only the palette and fonts carry over.
+   Surfaces use Sunbird's named aliases (tertiary = darkest rail/sidebar,
+   primary = chat, elevated = popouts), which expand into Discord's tokens. */
+
+@font-face { font-family: "gg sans"; src: local("Libron"); }
+@font-face { font-family: "gg sans mono"; src: local("Maple Mono NF"); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-1: #7fbbb3;
+    --accent-2: #d699b6;
+
+    --bg-tertiary: #1e2326;
+    --bg-secondary: #232a2e;
+    --bg-primary: #272e33;
+    --bg-elevated: #2e383c;
+
+    --text-1: #d3c6aa;
+    --text-2: #d3c6aa;
+    --text-3: #9da9a0;
+    --text-4: #859289;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --accent-1: #3a94c5;
+    --accent-2: #df69ba;
+
+    --bg-tertiary: #f2efdf;
+    --bg-secondary: #f8f5e4;
+    --bg-primary: #fffbef;
+    --bg-elevated: #f2efdf;
+
+    --text-1: #5c6a72;
+    --text-2: #5c6a72;
+    --text-3: #829181;
+    --text-4: #a6b0a0;
+
+    --ui-border-color: #e8e5d5;
+  }
+}

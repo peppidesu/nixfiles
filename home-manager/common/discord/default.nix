@@ -4,55 +4,27 @@
   programs.nixcord = {
     enable = true;
 
+    # Native Discord client (Phoenix) with Sunbird.
+    # Electron-only things (Vesktop settings, Quick CSS, themeLinks, the
+    # Vencord plugin set) don't apply to Phoenix, so they are dropped.
+    vesktop.enable = false;
     discord.enable = false;
-    vesktop.enable = true;
-    vesktop.settings = {
-      hardwareAcceleration = true;
-      hardwareVideoAcceleration = true;   # the "Video Hardware Acceleration" toggle
-      hardwareVideoEncoding = true;       # newer; also gates encoder features
-
-      discordBranch = "stable";
-      nativeTitleBar = false;
-      staticTitle = false;
-      enableMenu = false;
-      enableShadow = true;
-      enableRoundedCorners = true;
-      enableSplashScreen = true;
-      splashTheming = true;
-      splashPixelated = false;
-      splashColor = "rgb(211, 198, 170)";
-      splashBackground = "rgb(39, 46, 51)";
-      tray = true;
-      minimizeToTray = true;
-      clickTrayToShowHide = false;
-      disableMinSize = false;
-      disableSmoothScroll = false;
-      enableTaskbarFlashing = false;
-      arRPC = true;
-      openLinksWithElectron = false;
-      autoStartMinimized = false;
-      webRTCIPHandlingPolicy = "default_public_and_private_interfaces";
-      appBadge = true;
-      transparencyOption = "none";
+    discord.phoenix = {
+      enable = true;
+      clientMod = "sunbird";
+      # Native .theme.css; Electron themes and Quick CSS do not work in Phoenix.
+      sunbird.themes.everforest = ./everforest.theme.css;
     };
 
-    quickCss = builtins.readFile ./theme.css;
-    config = {
-      useQuickCss = true;
-      themeLinks = [
-        "https://raw.githubusercontent.com/refact0r/midnight-discord/refs/heads/master/themes/flavors/midnight-vencord.theme.css"
-      ];
-      frameless = true;
-      plugins = {
-        fakeNitro.enable = true;
-        fixSpotifyEmbeds.enable = true;
-        callTimer.enable = true;
-        fixYoutubeEmbeds.enable = true;
-        noF1.enable = true;
-        spotifyCrack.enable = true;
-        typingTweaks.enable = true;
-        unindent.enable = true;
+    config.plugins.sunbird = {
+      desktop-themes = {
+        enable = true;
+        theme = "file:everforest.theme.css";
       };
+      fakenitro.enable = true;
+      call-timer.enable = true;
+      no-f1.enable = true;
+      spotify-tweaks.enable = true;
     };
   };
 #   xdg.desktopEntries.discord-minimized = {

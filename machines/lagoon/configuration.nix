@@ -22,7 +22,7 @@ moduleArgs@{
     inputs.flurry.nixosModules.default 
 
     ./hardening.nix
-
+    ./roon.nix
     ./jellystack.nix
     # ./ksp.nix
     ./immich.nix
@@ -154,12 +154,6 @@ moduleArgs@{
       PasswordAuthentication = false;
     };
   };
-
-  services.roon-server = {
-    enable = true;
-    openFirewall = true;
-  };
-  services.avahi.enable = true;
 
   services.caddy = {
     enable = true;
